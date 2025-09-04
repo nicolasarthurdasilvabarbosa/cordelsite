@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="imagem favicon/cordel favicon.png" type="image/x-icon" />
+  <title>Cordel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .frase-container {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      animation: piscar 1s infinite alternate;
+    }
+
+    @keyframes piscar {
+      0% { opacity: 1; color: #ff0000; }
+      50% { opacity: 0.5; color: #00ff00; }
+      100% { opacity: 1; color: #0000ff; }
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid #fff;
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    h1, h2, h3, p, label {
+      color: #fff;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .container {
+      position: relative;
+      width: 80%;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border: 8px solid #fff;
+      border-radius: 12px;
+    }
+
+    button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #000;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      border-radius: 50%;
+      opacity: 0.8;
+      z-index: 10;
+    }
+
+    button:hover {
+      opacity: 1;
+    }
+
+    #anterior {
+      left: -60px;
+    }
+
+    #proximo {
+      right: -60px;
+    }
+
+    form {
+      margin-top: 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    input, textarea {
+      width: 80%;
+      max-width: 600px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .enviar-btn {
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .enviar-btn:hover {
+      background-color: #333;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="frase-container"><p id="frase"></p></div>
+
+  <hr>
+
+  <h1>Como o cordel surgiu</h1>
+  <h2>Introdução</h2>
+  <p>
+    A Literatura de Cordel surgiu originalmente em <strong>Portugal</strong>, por volta dos séculos XII e XIII,
+    com os <strong>trovadores medievais</strong> que cantavam poemas e espalhavam histórias para o povo,
+    especialmente para os que não sabiam ler. Com o avanço da imprensa na Renascença, esses textos passaram
+    a ser impressos e vendidos em feiras, pendurados em <strong>cordas</strong> (ou "cordéis"), o que deu origem ao nome.
+  </p>
+
+  <hr>
+
+  <h1>Imagens de Cordéis Famosos</h1>
+  <div class="container">
+    <img id="imagem" src="imagens/cordel.jpg" alt="Imagem de um cordel famoso!" />
+    <button id="anterior" onclick="voltarImagem()">◀️</button>
+    <button id="proximo" onclick="trocarImagem()">▶️</button>
+  </div>
+
+  <h3>O que esse cordel explica</h3>
+
+  <form id="formulario">
+    <label for="nome">Seu nome:</label><br />
+    <input type="text" id="nome" name="nome" required><br />
+
+    <label for="mensagem">Escreva sua mensagem:</label><br />
+    <textarea id="mensagem" name="mensagem" rows="4" required></textarea><br />
+
+    <button type="submit" class="enviar-btn"><strong>Enviar</strong></button>
+  </form>
+
+  <footer>
+    <p>&copy; Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Frases animadas
+    const frases = [
+      "A literatura do cordel",
+      "A força do sertão",
+      "O verso que encanta",
+      "A alma do nordeste",
+      "Rima que conta história"
+    ];
+
+    let fraseIndex = 0;
+    const fraseEl = document.getElementById("frase");
+
+    function trocarFrase() {
+      fraseEl.textContent = frases[fraseIndex];
+      fraseIndex = (fraseIndex + 1) % frases.length;
+    }
+
+    trocarFrase();
+    setInterval(trocarFrase, 2000);
+  </script>
+
+  <script>
+    // Troca de imagens
+    const imagens = [
+      "imagens/cordel 2.jpg",
+      "imagens/cordel 3.jpg",
+      "imagens/cordel.jpg"
+    ];
+
+    let imgIndex = 0;
+    const imgEl = document.getElementById("imagem");
+
+    function trocarImagem() {
+      imgIndex = (imgIndex + 1) % imagens.length;
+      imgEl.src = imagens[imgIndex];
+    }
+
+    function voltarImagem() {
+      imgIndex = (imgIndex - 1 + imagens.length) % imagens.length;
+      imgEl.src = imagens[imgIndex];
+    }
+  </script>
+
+  <script>
+    // Envio para Discord com embed
+    const webhook = "https://discord.com/api/webhooks/1413154079030513674/lS0ez_UlV8JV5dKbBtK5Z6V_88QkvuCdp0VnsNv6E4tKtU9m2JYgmRLZ1bkDOCjyKgrk";
+
+    document.getElementById("formulario").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const mensagem = document.getElementById("mensagem").value.trim();
+
+      if (!nome || !mensagem) {
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+      const payload = {
+        embeds: [{
+          title: "📨 Nova mensagem recebida",
+          color: 0x00ffcc,
+          fields: [
+            { name: "👤 Nome", value: nome },
+            { name: "💬 Mensagem", value: mensagem }
+          ],
+          footer: {
+            text: "Formulário Cordel"
+          },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      fetch(webhook, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(response => {
+        if (response.ok) {
+          alert("Mensagem enviada com sucesso!");
+          document.getElementById("formulario").reset();
+        } else {
+          alert("Erro ao enviar. Verifique o webhook.");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
